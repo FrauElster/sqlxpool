@@ -142,14 +142,14 @@ ensure_head_ahead() {
 
 choose_bump_interactive() {
   local input
-  echo
-  echo "Select bump type: [p]atch (default), [m]inor, [M]ajor"
+  echo >&2
+  echo >&2 "Select bump type: [p]atch (default), [m]inor, [M]ajor"
   read -r -p "> " input || true
   case "${input:-}" in
-    m|minor) echo "minor" ;;
-    M|major) echo "major" ;;
-    p|patch|"") echo "patch" ;;
-    *) echo "patch" ;;
+    m|minor) printf "%s\n" "minor" ;;
+    M|major) printf "%s\n" "major" ;;
+    p|patch|"") printf "%s\n" "patch" ;;
+    *) printf "%s\n" "patch" ;;
   esac
 }
 
